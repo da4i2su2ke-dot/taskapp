@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
 
 
 
@@ -28,5 +31,23 @@ public class TaskController{
         return "redirect:/tasks";
     }
 
+    @PostMapping("/tasks/update/{id}")
+    public String updateTask(@PathVariable Long id, @RequestParam String title) {
+        taskService.updateTask(id, title);
+        return "redirect:/tasks";
+    }
+
+    @PostMapping("/tasks/delete/{id}")
+    public String deleteTask(@PathVariable Long id) {
+        taskService.deleteTask(id);
+        return "redirect:/tasks";
+    }
+
+    @PostMapping("/tasks/toggle/{id}")
+    public String toggleCompleted(@PathVariable Long id) {
+        taskService.toggleCompleted(id); 
+        return "redirect:/tasks";
+    }
+    
     
 }

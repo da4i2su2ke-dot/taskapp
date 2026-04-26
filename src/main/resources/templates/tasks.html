@@ -11,11 +11,30 @@
             <th>ID</th>
             <th>タスク名</th>
             <th>処理状態</th>
+            <th>削除</th>
+            <th>更新</th>
             </tr>
             <tr th:each = "task :${tasks}">
                 <td th:text = ${task.id}></td>
                 <td th:text = ${task.title}></td>
-                <td th:text = ${task.completed}></td>
+                <td>
+                    <form th:action = "@{/tasks/toggle/{id}(id=${task.id})}" method="post">
+                        <button type="submit" th:if="${task.completed}">✅完了</button>
+                        <button type="submit" th:unless="${task.completed}">未完了</button>
+                    </form>
+                </td>
+                <td>
+                    <form th:action="@{/tasks/delete/{id}(id=${task.id})}" method="post">
+                        <button type="submit">削除</button>
+                    </form>
+                </td>
+                <td>
+                    <form th:action="@{/tasks/update/{id}(id=${task.id})}" method="post">
+                    <input type="text" name="title" placeholder="title">
+                <button type = "submit">更新</button>
+
+            </form>
+                </td>
             </tr>
         </table>
 
@@ -25,7 +44,8 @@
                 <input type="text" name="title" placeholder="title">
                 <button type = "submit">追加</button>
 
-            </form>
+            </form>       
+            
     </body>
 
 </html>
